@@ -13,6 +13,8 @@ I started with a terminal shooter in Blood, then rebuilt it in Godot with a Rust
 | [Drift](https://github.com/Jesster58/drift) · Blood | A terminal game with fixed-size object pools, a 20 Hz simulation and a [test pilot that clears all five waves](https://github.com/Jesster58/drift/blob/main/drift_tests.blood). |
 | [Drift II](https://github.com/Jesster58/drift-godot) · Godot, Rust, Blood | GDScript handles input and rendering. Rust owns combat. Blood generates formations through a [small C interface](https://github.com/Jesster58/drift-godot/blob/main/rust/src/patterns.rs). |
 
+**Play on Linux x86-64** · [Download Drift](https://github.com/Jesster58/drift/releases/latest) · [Download Drift II](https://github.com/Jesster58/drift-godot/releases/latest)
+
 ### Follow one shot
 
 Press **N** on either title screen, fire once with **Space**, then tap **N** thirteen times. On tick 14 the center drone explodes. Stay in that lane until tick 54 and its power cell becomes your shield.
