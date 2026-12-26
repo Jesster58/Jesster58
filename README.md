@@ -8,11 +8,11 @@ How often did a county’s Air Quality Index exceed 100? A county with ten days 
 
 The warehouse holds **3,648,990 daily EPA observations across 1,102 counties** from 2015 through June 1, 2026. Rust validates each annual file. PostgreSQL reconciles corrections, inserts new observations and removes withdrawn records in one transaction. PostGIS supplies Census boundaries to an R Shiny dashboard.
 
-[Snapshot merge](https://github.com/Jesster58/openair-atlas/blob/main/sql/merge.sql) · [Reporting views](https://github.com/Jesster58/openair-atlas/blob/main/sql/marts.sql) · [Dashboard code](https://github.com/Jesster58/openair-atlas/blob/main/dashboard/app.R)
+[Explore the public county data](https://jesster58.github.io/openair-atlas/) · [System diagram](https://github.com/Jesster58/openair-atlas#system-design) · [Snapshot merge](https://github.com/Jesster58/openair-atlas/blob/main/sql/merge.sql) · [Reporting views](https://github.com/Jesster58/openair-atlas/blob/main/sql/marts.sql) · [Dashboard code](https://github.com/Jesster58/openair-atlas/blob/main/dashboard/app.R)
 
 **County coverage.** In 2025, 922 counties reported on at least half the days of the year. Gray counties had no data or fell below that cutoff.
 
-![Map of 2025 days above AQI 100 by county, with the largest counts in Southern California](https://raw.githubusercontent.com/Jesster58/Jesster58/main/images/openair-map.png)
+![Dark mode map of 2025 days above AQI 100 by county, with the largest counts in Southern California](https://raw.githubusercontent.com/Jesster58/Jesster58/main/images/openair-map.png)
 
 **Comparing states.** For each state, I divide the number of reported county-days above AQI 100 by all reported county-days. Each county-day counts equally, regardless of population. The chart excludes the partial 2026 data.
 
