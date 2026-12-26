@@ -1,22 +1,16 @@
-# Jesster58
+# Database & ETL development
 
-I build data pipelines and small games. My favorite way to learn a new language is to take one feature apart until I can explain every step.
+I build SQL pipelines and reporting systems. My open-source work focuses on query correctness in PostgreSQL and Apache DataFusion. I use small datasets to isolate a surprising result, then compare execution plans and test the behavior across versions.
 
-## One game, two engines
+## PostgreSQL · When a subtotal becomes a grand total
 
-I started with a terminal shooter in Blood, then rebuilt it in Godot with a Rust simulation. Both games have a single-step mode so you can watch the same shot travel through two different implementations.
+A paginated query returned the grand total where the fifth row should have been a subtotal. The planner had removed a self-join and treated the two sort keys as equivalent. But `CUBE` can replace either key with `NULL` independently, so both keys still matter.
 
-[![Drift II paused mid-flight, with a squad entering and a missile aimed at the player](https://raw.githubusercontent.com/Jesster58/drift-godot/main/docs/flight.png)](https://github.com/Jesster58/drift-godot)
+I tested [the proposed fix for bug #19800](https://commitfest.postgresql.org/patch/7774/) on PostgreSQL 20devel. With self-join elimination enabled, 18 of my 24 checks returned incorrect results before the patch. All 24 passed with the patch. With the optimization disabled, both builds passed all 24 controls.
 
-| Project | What to look for |
-| --- | --- |
-| [Drift](https://github.com/Jesster58/drift) · Blood | A terminal game with fixed-size object pools, a 20 Hz simulation and a [test pilot that clears all five waves](https://github.com/Jesster58/drift/blob/main/drift_tests.blood). |
-| [Drift II](https://github.com/Jesster58/drift-godot) · Godot, Rust, Blood | GDScript handles input and rendering. Rust owns combat. Blood generates formations through a [small C interface](https://github.com/Jesster58/drift-godot/blob/main/rust/src/patterns.rs). |
+[Run the two-row SQL example](https://github.com/Jesster58/Jesster58/blob/main/sql/subtotal-pagination.sql) · [Read the original report](https://www.postgresql.org/message-id/19800-2f4fc7fcfb9a17a1%40postgresql.org)
 
-**Play on Linux x86-64** · [Download Drift](https://github.com/Jesster58/drift/releases/latest) · [Download Drift II](https://github.com/Jesster58/drift-godot/releases/latest)
+## Apache DataFusion · SQL semantics and regression testing
 
-### Follow one shot
-
-Press **N** on either title screen, fire once with **Space**, then tap **N** thirteen times. On tick 14 the center drone explodes. Stay in that lane until tick 54 and its power cell becomes your shield.
-
-[Read the terminal walkthrough](https://github.com/Jesster58/drift/blob/main/WALKTHROUGH.md) · [Trace the same shot across three languages](https://github.com/Jesster58/drift-godot/blob/main/WALKTHROUGH.md)
+- **[Choosing a reporting day](https://github.com/apache/datafusion/pull/28788)** — I proposed documentation showing why an event at 1 a.m. on January 1 in Kolkata can land in a daily bin labeled December 31. The example compares local calendar days with UTC-aligned intervals.
+- **[Filtered counts over nested aggregates](https://github.com/apache/datafusion/issues/28678#issuecomment-8097415935)** — I reduced an optimizer assertion to four lines of SQL and verified that the query failed on 56.0.0 and returned the expected `NULL` on the development build.
