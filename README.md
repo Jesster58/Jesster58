@@ -1,22 +1,20 @@
 # Database & ETL development
 
-I build SQL pipelines and reporting systems. My public projects explore how to load corrections safely, preserve historical context, and catch queries that return plausible but incorrect results.
+I build SQL pipelines and reporting systems. I’m interested in the small details that change a result, from where a reporting day starts to how PostgreSQL sorts subtotals. I also work on developer tools and Rust bindings for Godot.
 
-## [OpenAir Atlas](https://github.com/Jesster58/openair-atlas) · US air quality
+## Recent pull requests
 
-How often did a county’s Air Quality Index exceed 100? A county with ten days of monitoring can look cleaner than one with a full year of measurements. I built OpenAir Atlas to show how much data sits behind each count.
+- **[T3 Code #68986](https://github.com/pingdotgg/t3code/pull/68986)** — Keep Select All in the sidebar from highlighting the entire conversation while preserving normal text selection in editable fields.
+- **[BloodQL #141](https://github.com/UrosNikolic/bloodql/pull/141)** — Prototype Teradata support for running a single `SELECT` through an existing ODBC connection. Blood calls ODBC directly and cleans up the handles.
+- **[Apache DataFusion #28788](https://github.com/apache/datafusion/pull/28788)** — Show why a 1 a.m. event on January 1 in Kolkata can fall into a December 31 bucket. The SQL example compares `date_trunc` with `date_bin` for daily reporting.
+- **[Godot Rust #1747](https://github.com/godot-rust/gdext/pull/1747)** — Implement `DoubleEndedIterator` for `ArrayIter` and `AnyArrayIter` so Rust code can traverse Godot arrays in reverse with `.rev()`.
+- **[Godot Rust #1746](https://github.com/godot-rust/gdext/pull/1746)** — Clarify the `Gd::instance_id()` panic message and point callers to `instance_id_unchecked()` when they only need a destroyed object’s last known ID.
 
-The warehouse holds **3,648,990 daily EPA observations across 1,102 counties** from 2015 through June 1, 2026. Rust validates each annual file. PostgreSQL reconciles corrections, inserts new observations and removes withdrawn records in one transaction. PostGIS supplies Census boundaries to an R Shiny dashboard.
+[All public pull requests](https://github.com/pulls?q=is%3Apr+author%3AJesster58+is%3Apublic+sort%3Acreated-desc)
 
-[Explore the public county data](https://jesster58.github.io/openair-atlas/) · [System diagram](https://github.com/Jesster58/openair-atlas#system-design) · [Snapshot merge](https://github.com/Jesster58/openair-atlas/blob/main/sql/merge.sql) · [Reporting views](https://github.com/Jesster58/openair-atlas/blob/main/sql/marts.sql) · [Dashboard code](https://github.com/Jesster58/openair-atlas/blob/main/dashboard/app.R)
+## [OpenAir Atlas](https://github.com/Jesster58/openair-atlas)
 
-**County coverage.** In 2025, 922 counties reported on at least half the days of the year. Gray counties had no data or fell below that cutoff.
-
-![Dark mode map of 2025 days above AQI 100 by county, with the largest counts in Southern California](https://raw.githubusercontent.com/Jesster58/Jesster58/main/images/openair-map.png)
-
-**Comparing states.** For each state, I divide the number of reported county-days above AQI 100 by all reported county-days. Each county-day counts equally, regardless of population. The chart excludes the partial 2026 data.
-
-![Share of reported county-days above AQI 100 in California, Oregon and Washington from 2015 to 2025](https://raw.githubusercontent.com/Jesster58/Jesster58/main/images/openair-compare.png)
+How often did a county’s Air Quality Index exceed 100? [Explore the county data](https://jesster58.github.io/openair-atlas/) to see those counts alongside the number of days monitored. Rust validates EPA files, and [PostgreSQL reconciles corrections and withdrawals](https://github.com/Jesster58/openair-atlas/blob/main/sql/merge.sql) in a single transaction.
 
 ## [SQL performance lab](https://github.com/Jesster58/sql-performance-lab)
 
@@ -30,9 +28,8 @@ I tested [the proposed fix for bug #19800](https://commitfest.postgresql.org/pat
 
 [Run the two-row SQL example](https://github.com/Jesster58/postgres-regression-lab/blob/main/subtotal-pagination.sql) · [Read the original report](https://www.postgresql.org/message-id/19800-2f4fc7fcfb9a17a1%40postgresql.org)
 
-## Apache DataFusion · SQL semantics and regression testing
+## Apache DataFusion regression testing
 
-- **[Choosing a reporting day](https://github.com/apache/datafusion/pull/28788)** — I proposed documentation showing why an event at 1 a.m. on January 1 in Kolkata can land in a daily bin labeled December 31. The example compares local calendar days with UTC-aligned intervals.
-- **[Filtered counts over nested aggregates](https://github.com/apache/datafusion/issues/28678#issuecomment-8097415935)** — I reduced an optimizer assertion to four lines of SQL and verified that the query failed on 56.0.0 and returned the expected `NULL` on the development build.
+**[Filtered counts over nested aggregates](https://github.com/apache/datafusion/issues/28678#issuecomment-8097415935)** — I reduced an optimizer assertion to four lines of SQL and verified that the query failed on 56.0.0 and returned the expected `NULL` on the development build.
 
 More projects · [Historical warehouse](https://github.com/Jesster58/warehouse-lab) · [Rust data validator](https://github.com/Jesster58/rust-data-quality)
